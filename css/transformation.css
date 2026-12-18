@@ -97,6 +97,36 @@
     margin-bottom: 12px;
 }
 .consultation .primary:hover { background: #314848; }
+.social-links .qr-contact > button { display: grid; place-items: center; padding: 10px 6px; }
+.social-links .qr-contact > button:hover svg { color: var(--gold); }
+@media (min-width: 761px) and (min-height: 641px) and (hover: hover) {
+    .social-links .qr-panel { right: -68px; }
+}
+.qr-contact { position: relative; width: fit-content; }
+.qr-panel {
+    position: absolute;
+    bottom: 100%;
+    right: 0;
+    z-index: 2;
+    width: min(264px, 85vw);
+    padding: 16px;
+    background: white;
+    color: var(--ink);
+    border-radius: 12px;
+    box-shadow: 0 8px 40px #04151636;
+    text-align: center;
+}
+.qr-panel > button:first-of-type { position: absolute; top: 5px; right: 5px; width: 44px; height: 44px; font-size: 22px; }
+.qr-panel img { width: 100%; height: auto; margin-top: 12px; }
+@media (max-width: 760px), (max-height: 640px), (hover: none) {
+    .qr-panel {
+        position: fixed;
+        inset: 50% auto auto 50%;
+        transform: translate(-50%, -50%);
+        width: min(300px, 86vw, 100dvh - 80px);
+        box-shadow: 0 0 0 100vmax #04151699;
+    }
+}
 
 @media (max-width: 1120px) {
     .capability-grid p, .methodology ol { font-size: 15px; }
