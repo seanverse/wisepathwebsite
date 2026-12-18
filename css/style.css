@@ -126,7 +126,8 @@ nav {
         animation: ring-light 10s linear infinite;
     }
     @media (max-width: 760px) {
-        main > .hero:first-child::before { opacity: .42; }
+        main > .hero:first-child::before { opacity: .75; animation-duration: 7s; }
+        .brand::after { animation-duration: 6s; }
     }
 }
 .hero .eyebrow {
@@ -468,7 +469,12 @@ main > .hero:first-child { padding-bottom: clamp(14px, 1.75vw, 28px); }
         padding: 18px;
     }
     .case-cover h3, .case-grid article:nth-child(-n+2) h3 { font-size: clamp(18px, 5.3vw, 23px); }
-    .case-grid article p { margin-top: 12px; }
+    .case-grid article p {
+        margin-top: 12px;
+        text-wrap: wrap;
+        text-align: justify;
+        text-align-last: start;
+    }
 }
 
 footer { background: var(--night); color: #ccd2cf; padding: 40px 0 24px; line-height: 1.6; }
@@ -588,7 +594,7 @@ footer a:hover { color: var(--gold); }
     h1 { font-size: min(8.9vw, 48px); }
     .hero .eyebrow { font-size: 13px; gap: 10px; margin-bottom: 18px; letter-spacing: .05em; }
     .hero .eyebrow::before { width: 24px; }
-    .subline { font-size: clamp(18px, 4.8vw, 22px); max-width: 14em; text-wrap: balance; }
+    .subline { font-size: min(4.8vw, 22px); white-space: nowrap; }
     .intro { max-width: 28em; margin: 18px 0 26px; text-wrap: balance; }
     .actions { gap: 12px; }
     .primary, .secondary { min-height: 46px; padding-inline: 16px; font-size: 14px; }
