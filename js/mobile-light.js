@@ -4,11 +4,9 @@
     const logo = document.querySelector('.logo-sheen');
     const mark = document.querySelector('.brand > img');
     const mobile = matchMedia('(max-width: 760px)');
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const light = ring.getContext('2d');
     const sheen = logo.getContext('2d');
     const turn = Math.PI * 2;
-    const preview = new URLSearchParams(location.search).get('motion') === 'preview';
     const optics = new Image();
     const texture = document.createElement('canvas');
     const sweep = document.createElement('canvas');
@@ -99,7 +97,7 @@
         cancelAnimationFrame(frame);
         resize(ring, light);
         resize(logo, sheen);
-        if (!mobile.matches || (reduced.matches && !preview) || document.hidden || !visible) return;
+        if (!mobile.matches || document.hidden || !visible) return;
         if (!optics.src) {
             prepareSweep();
             optics.onload = sync;
@@ -116,7 +114,6 @@
         visible = entry.isIntersecting;
         sync();
     }).observe(hero);
-    reduced.addEventListener('change', sync);
     mobile.addEventListener('change', sync);
     document.addEventListener('visibilitychange', sync);
     window.addEventListener('pageshow', sync);
