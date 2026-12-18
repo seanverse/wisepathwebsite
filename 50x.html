@@ -4,19 +4,39 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
     <title>服务器错误 | 般若云科技 WISEPATH</title>
     <link rel="icon" href="/favicon.ico?v=wisepath-bold">
-    <link rel="stylesheet" href="/css/style.css?v=wise27">
-    <script src="/js/mail.js" defer></script>
+    <link rel="stylesheet" href="/css/style.css?v=wise39">
+    <script src="/js/mail.js?v=4" defer></script>
 </head>
 
 <body class="error-page">
     <main>
         <img src="/assets/images/WisePath-ivory.svg?v=wisepath-bold" width="120" height="126" alt="WISEPATH">
         <h1>暂时无法显示这个页面</h1>
-        <p>请稍后再访问。如问题持续，请将页面网址发至 <button type="button" class="mail-address" data-mail="c2VydmljZUBicm95dW4uY29t" aria-label="发送网站故障反馈邮件"><canvas aria-hidden="true"></canvas></button>。</p>
+        <p>请稍后再访问。如问题持续，请将页面网址发至 <button type="button" class="mail-address" data-mail="c2VydmljZUBicm95dW4uY29t" data-contact="error" aria-label="反馈网站故障"><canvas aria-hidden="true"></canvas></button>。</p>
         <a href="/" class="primary">返回首页</a>
     </main>
+    <dialog id="demo" aria-labelledby="demo-title" aria-describedby="demo-topic">
+        <div class="demo-head">
+            <img src="/assets/images/WisePath-icon-ivory.svg" width="34" height="34" alt="">
+            <img src="/assets/images/WisePath-wordmark.svg" width="102" height="20" alt="WISEPATH">
+            <button type="button" aria-label="关闭联系窗口" autofocus>×</button>
+        </div>
+        <div class="demo-body">
+            <div>
+                <h2 id="demo-title"></h2>
+                <p id="demo-topic"></p>
+                <strong>邮件反馈</strong>
+                <p id="demo-hint"></p>
+            </div>
+        </div>
+        <div class="demo-email">
+            <button type="button" id="demo-write">发送邮件</button>
+            <button type="button" id="demo-copy" aria-live="polite">复制邮箱</button>
+        </div>
+    </dialog>
 </body>
 
 </html>
