@@ -1,16 +1,16 @@
-#consulting {
+#ai-consulting {
     padding-block: var(--space);
     background:
         linear-gradient(#020909bc, transparent 34%, transparent 74%, #03101050),
         linear-gradient(90deg, #050d0f 0%, #050d0fc4 30%, transparent 68%),
         #050d0f url("../assets/images/transformation.webp") 60% center / cover no-repeat;
 }
-#consulting h2 {
+#ai-consulting h2 {
     margin: 0;
     font: 500 clamp(44px, 4.45vw, 68px)/1.28 var(--serif);
     letter-spacing: .015em;
 }
-#consulting .intro { max-width: min(33em, 50%); text-wrap: pretty; }
+#ai-consulting .intro { max-width: min(33em, 50%); text-wrap: pretty; }
 #services h2 { margin-bottom: 12px; }
 .service-intro {
     margin-bottom: clamp(26px, 3vw, 44px);
@@ -118,20 +118,20 @@
     .methodology ol { font-size: 13px; }
 }
 @media (max-width: 960px) {
-    #consulting .intro { max-width: 27em; }
+    #ai-consulting .intro { max-width: 27em; }
     #services article > p { font-size: 15px; }
 }
 @media (max-width: 760px) {
-    #consulting {
+    #ai-consulting {
         padding-block: 54px;
         background:
             linear-gradient(180deg, #040a0aa6, transparent 30%, #040a0ac9),
             linear-gradient(90deg, #040a0aee, #040a0aa8 64%, #040a0a48),
             #050d0f url("../assets/images/transformation.webp") 74% center / cover no-repeat;
     }
-    #consulting h2 { font-size: min(8.9vw, 46px); }
+    #ai-consulting h2 { font-size: min(8.9vw, 46px); }
     :is(#services, #capabilities, .consultation) h2 { font-size: min(6.8vw, 30px); }
-    #consulting .intro { color: #e1e6e3; }
+    #ai-consulting .intro { color: #e1e6e3; }
     .service-head { display: none; }
     #services article { display: block; border-top: 1px solid var(--line); border-bottom: 0; }
     #services article:last-child { padding-bottom: 0; }

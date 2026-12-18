@@ -7,9 +7,9 @@ const contacts = {
     error: ['网站故障反馈', '请提供无法访问的页面网址和发生时间。', '请勿附带密码或其他敏感信息。']
 };
 const topics = {
-    tasks: '从专家经验提炼到岗位智能体发布，了解企业如何统一开发和管理 AI 应用。',
-    review: '体验销售实战陪练、客户对话分析与服务质检，了解如何复制优秀销售经验。',
-    documents: '了解出口智能制单、跨单证核对与业财税核算如何协同运转。'
+    wiseagentharness: '从专家经验提炼到岗位智能体发布，了解企业如何统一开发和管理 AI 应用。',
+    wisecoach: '体验销售实战陪练、客户对话分析与服务质检，了解如何复制优秀销售经验。',
+    fintaxoneai: '了解出口智能制单、跨单证核对与业财税核算如何协同运转。'
 };
 const copyEmail = demo.querySelector('#demo-copy');
 const writeEmail = demo.querySelector('#demo-write');
