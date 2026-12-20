@@ -1,11 +1,8 @@
 (() => {
     const hero = document.querySelector('#home');
     const ring = hero.querySelector('canvas');
-    const logo = document.querySelector('.logo-sheen');
-    const mark = document.querySelector('.brand > img');
     const mobile = matchMedia('(max-width: 760px)');
     const light = ring.getContext('2d');
-    const sheen = logo.getContext('2d');
     const turn = Math.PI * 2;
     const optics = new Image();
     const texture = document.createElement('canvas');
@@ -78,25 +75,11 @@
             light.restore();
         }
 
-        const size = logo.clientWidth;
-        sheen.clearRect(0, 0, size, size);
-        const phase = seconds % 5;
-        if (phase < 2 && mark.naturalWidth) {
-            sheen.drawImage(mark, 0, 0, size, size);
-            sheen.globalCompositeOperation = 'source-in';
-            const x = (phase - .5) * size;
-            const band = sheen.createLinearGradient(x - 18, 0, x + 12, 10);
-            ['transparent', '#df9026', '#fff', '#ffc769', 'transparent'].forEach((color, i) => band.addColorStop(i / 4, color));
-            sheen.fillStyle = band;
-            sheen.fillRect(0, 0, size, size);
-            sheen.globalCompositeOperation = 'source-over';
-        }
     }
 
     function sync() {
         cancelAnimationFrame(frame);
         resize(ring, light);
-        resize(logo, sheen);
         if (!mobile.matches || document.hidden || !visible) return;
         if (!optics.src) {
             prepareSweep();

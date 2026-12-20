@@ -70,8 +70,11 @@ nav {
     border-bottom: 1px solid #faf5e92e;
     font-size: 15px;
 }
-.brand { position: relative; gap: 10px; font-size: 21px; letter-spacing: .08em; line-height: 1.2; }
-.brand span img { margin: 5px 0 0 1px; }
+.brand { position: relative; width: 210px; height: 54px; flex: none; gap: 10px; }
+.brand-mark { display: block; width: 52px; height: 52px; flex: none; }
+.brand-lockup { display: flex; width: 148px; height: 46px; flex-direction: column; align-items: flex-start; justify-content: center; gap: 5px; }
+.brand-wordmark { display: block; width: 132px; height: 12px; }
+.brand-company { display: flex; width: 132px; justify-content: space-between; color: var(--ivory); font: 500 11px/1 "Arial", "Microsoft YaHei", sans-serif; white-space: nowrap; }
 #menu { gap: clamp(18px, 2.5vw, 42px); }
 #menu a { padding-block: 12px; }
 #menu a[aria-current="page"] { color: var(--gold); }
@@ -95,23 +98,38 @@ nav {
 @keyframes ring-light {
     to { --glint: 360deg; }
 }
-@keyframes brand-light {
-    0%, 12% { background-position: 100% center; }
-    40%, 100% { background-position: 0% center; }
+@keyframes brand-dot-pulse {
+    0%, 100% { opacity: .72; transform: translate(-50%, -50%) scale(.78); box-shadow: 0 0 4px 1px #e9c89980; }
+    45% { opacity: 1; transform: translate(-50%, -50%) scale(1.08); box-shadow: 0 0 9px 3px #e9c899cc, 0 0 18px 5px #e9c89966; }
 }
-.logo-sheen, .ring-orbit { display: none; }
+@keyframes brand-dot-wave {
+    0%, 18% { opacity: .7; transform: translate(-50%, -50%) scale(.8); }
+    68%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(2.7); }
+}
+.brand::before, .brand::after {
+    content: "";
+    position: absolute;
+    left: 26px;
+    top: 21px;
+    pointer-events: none;
+    z-index: 1;
+}
+.brand::before {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--gold);
+    animation: brand-dot-pulse 3.8s ease-in-out infinite;
+}
+.brand::after {
+    width: 19px;
+    height: 19px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    animation: brand-dot-wave 3.8s ease-out infinite;
+}
+.ring-orbit { display: none; }
 @media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
-    .brand::after {
-        content: "";
-        position: absolute;
-        left: 0;
-        height: 100%;
-        aspect-ratio: 1;
-        pointer-events: none;
-        mask: url("../assets/images/WisePath-icon-ivory.svg?v=wisepath-bold") center / contain no-repeat;
-        background: linear-gradient(110deg, transparent 36%, #f4bb69 46%, #fff 50%, #ffdb92 54%, transparent 64%) 100% center / 320% 100% no-repeat;
-        animation: brand-light 8s ease-in-out infinite;
-    }
     main > .hero:first-child { position: relative; isolation: isolate; }
     main > .hero:first-child::before {
         content: "";
@@ -131,7 +149,7 @@ nav {
 @media (max-width: 760px) {
     #home { position: relative; isolation: isolate; }
     #home .wrap { position: relative; }
-    .logo-sheen, .ring-orbit {
+    .ring-orbit {
         display: block;
         position: absolute;
         inset: 0;
@@ -139,7 +157,6 @@ nav {
         width: 100%;
         height: 100%;
     }
-    .logo-sheen { width: 44px; height: 44px; }
     .ring-orbit {
         filter: var(--ring-highlight);
         mix-blend-mode: screen;
@@ -553,9 +570,12 @@ footer a:hover { color: var(--gold); }
 }
 @media (max-width: 960px) {
     nav { height: 76px; }
-    .brand { font-size: 17px; gap: 6px; }
-    .brand > img { width: 44px; height: 44px; }
-    .brand span img { width: 90px; height: auto; margin-top: 4px; }
+    .brand { width: 164px; height: 44px; gap: 7px; }
+    .brand-mark { width: 42px; height: 42px; }
+    .brand-lockup { width: 115px; height: 40px; gap: 4px; }
+    .brand-wordmark { width: 102px; height: 10px; }
+    .brand-company { width: 102px; font-size: 9px; }
+    .brand::before, .brand::after { left: 21px; top: 17px; }
     .contact { margin-left: auto; font-size: 14px; padding: 5px 12px; }
     .menu-toggle {
         display: grid;
